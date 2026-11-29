@@ -1,18 +1,6 @@
 data "aws_caller_identity" "current" {}
 data "aws_region" "current" {}
 
-# Reports go to a SEPARATE topic, otherwise the agent would trigger itself
-resource "aws_sns_topic" "reports" {
-  name = "${var.name}-incident-reports"
-}
-
-resource "aws_sns_topic_subscription" "reports_email" {
-  count     = var.alert_email == "" ? 0 : 1
-  topic_arn = aws_sns_topic.reports.arn
-  protocol  = "email"
-  endpoint  = var.alert_email
-}
-
 resource "aws_dynamodb_table" "audit" {
   name         = "${var.name}-agent-audit"
   billing_mode = "PAY_PER_REQUEST"
@@ -82,7 +70,7 @@ data "aws_iam_policy_document" "agent" {
   }
   statement {
     actions   = ["sns:Publish"]
-    resources = [aws_sns_topic.reports.arn]
+    resources = [var.report_topic_arn]
   }
 }
 
@@ -114,7 +102,7 @@ resource "aws_lambda_function" "agent" {
       SERVICE           = var.service_name
       ALB_ARN_SUFFIX    = var.alb_arn_suffix
       TG_ARN_SUFFIX     = var.target_group_arn_suffix
-      REPORT_TOPIC_ARN  = aws_sns_topic.reports.arn
+      REPORT_TOPIC_ARN  = var.report_topic_arn
       AUDIT_TABLE       = aws_dynamodb_table.audit.name
       LLM_SECRET_ARN    = var.llm_secret_arn
       LLM_PROVIDER      = var.llm_provider
@@ -168,7 +156,7 @@ resource "aws_iam_role_policy" "notify" {
     Version = "2012-10-17"
     Statement = [
       { Effect = "Allow", Action = "dynamodb:PutItem", Resource = aws_dynamodb_table.audit.arn },
-      { Effect = "Allow", Action = "sns:Publish", Resource = aws_sns_topic.reports.arn },
+      { Effect = "Allow", Action = "sns:Publish", Resource = var.report_topic_arn },
     ]
   })
 }
@@ -213,7 +201,7 @@ resource "aws_lambda_function" "notify" {
   environment {
     variables = {
       AUDIT_TABLE      = aws_dynamodb_table.audit.name
-      REPORT_TOPIC_ARN = aws_sns_topic.reports.arn
+      REPORT_TOPIC_ARN = var.report_topic_arn
     }
   }
 

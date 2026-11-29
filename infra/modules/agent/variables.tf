@@ -44,3 +44,7 @@ variable "alert_email" {
   type    = string
   default = ""
 }
+
+variable "report_topic_arn" {
+  type = string
+}

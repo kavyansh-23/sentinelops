@@ -89,5 +89,10 @@ module "agent" {
   llm_secret_arn          = data.aws_secretsmanager_secret.llm.arn
   llm_provider            = var.llm_provider
   llm_model               = var.llm_model
+  report_topic_arn        = data.aws_sns_topic.reports.arn
   alert_email             = var.alert_email
+}
+
+data "aws_sns_topic" "reports" {
+  name = "sentinelops-incident-reports"
 }

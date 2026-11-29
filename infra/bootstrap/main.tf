@@ -143,3 +143,22 @@ resource "aws_secretsmanager_secret" "openai" {
 output "openai_secret_arn" {
   value = aws_secretsmanager_secret.openai.arn
 }
+
+# ---------- Incident report topic (persistent, so the email is confirmed once) ----------
+variable "report_email" {
+  type = string
+}
+
+resource "aws_sns_topic" "reports" {
+  name = "sentinelops-incident-reports"
+}
+
+resource "aws_sns_topic_subscription" "reports_email" {
+  topic_arn = aws_sns_topic.reports.arn
+  protocol  = "email"
+  endpoint  = var.report_email
+}
+
+output "report_topic_arn" {
+  value = aws_sns_topic.reports.arn
+}

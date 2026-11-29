@@ -98,6 +98,20 @@ SNS delivers the alarm email: two of the last two datapoints were above the 5% t
 
 After each working session the environment is destroyed and checked: no NAT gateways, load balancers or ECS clusters remain.
 
+## Human-approved actions
+
+The agent can only propose a fix. A Step Functions workflow asks a human to approve or reject it, waits up to 15 minutes, and only then runs the executor Lambda. Every step is written to a DynamoDB audit table.
+
+### Approved: the executor runs
+![Approved execution graph](docs/screenshots/08-approval-approved-graph.png)
+![Approved execution steps](docs/screenshots/09-approval-approved-table.png)
+
+The workflow waited for the human decision, then the executor ran for about a second.
+
+### Rejected: nothing changes
+![Rejected execution steps](docs/screenshots/10-approval-rejected-table.png)
+
+A rejection is caught and routed to the NotApproved state, so no action is taken.
 ## Service level objectives
 
 | SLI | Definition | SLO (30 days) | Error budget |

@@ -20,7 +20,7 @@ def index():
         log_event("ERROR", "random failure injected", path="/")
         return jsonify(error="injected failure"), 500
     log_event("INFO", "request served", path="/")
-    return jsonify(service="sentinelops-app", version=VERSION)
+    return jsonify(service="sentinelops-app-v2", version=VERSION)
 
 
 @app.route("/health")

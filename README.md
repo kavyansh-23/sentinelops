@@ -112,6 +112,32 @@ The workflow waited for the human decision, then the executor ran for about a se
 ![Rejected execution steps](docs/screenshots/10-approval-rejected-table.png)
 
 A rejection is caught and routed to the NotApproved state, so no action is taken.
+## Lessons learned: when the AI was wrong
+
+The first run with a real model produced a confident wrong diagnosis. A CloudWatch alarm fired right after a deployment because the service had just started and its metrics had no data yet. The model read the empty metric lists as zero healthy hosts, rated the incident HIGH, blamed the new deployment and proposed a rollback. The human-approval gate meant nothing was changed.
+
+![Wrong diagnosis: HIGH report](docs/screenshots/11-agent-before-high-report.png)
+
+Two fixes followed:
+- **Prompt rules:** an empty points list means no data (not zero), a completed deployment with running equal to desired and no failed tasks is healthy, and a rollback needs positive evidence of failure.
+- **Code-level guardrail:** the proposal tool re-checks the service state itself and rejects any rollback proposal that has no evidence of failure, whatever the model says.
+
+Replaying the same alarm afterwards produced a correct LOW report that cites the stable metrics and the completed deployment:
+
+![Correct diagnosis: LOW report](docs/screenshots/12-agent-after-low-report.png)
+### The agent on a real failure
+
+Hitting the app's `/error` endpoint produced genuine 5xx errors and pushed the 5xx-rate SLI over the 5% alarm threshold:
+
+![5xx rate alarm graph](docs/screenshots/14-alarm-5xx-graph.png)
+
+The agent found the 30 matching ERROR log lines and named the forced errors as the cause. It also recommended a rollback, although the logs show the same version running throughout and no deployment had changed:
+
+![Real failure: MEDIUM report](docs/screenshots/13-agent-medium-report.png)
+
+This report was produced before the guardrail existed. The guardrail checks that a failure exists, not that a deployment caused it, so a proposal like this would still reach a human. That is a known limitation. The planned improvement is to require the first error to appear after the latest deployment before a rollback can be proposed.
+
+The takeaway: let the model investigate, but keep its actions behind deterministic checks and a human decision.
 ## Service level objectives
 
 | SLI | Definition | SLO (30 days) | Error budget |

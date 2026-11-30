@@ -1,0 +1,1 @@
+{"Records":[{"Sns":{"Message":"{\"AlarmName\":\"sentinelops-dev-5xx-rate\",\"NewStateValue\":\"ALARM\",\"NewStateReason\":\"5xx rate above 5% for 2 minutes\",\"StateChangeTime\":\"2026-11-30T09:30:00Z\"}"}}]}

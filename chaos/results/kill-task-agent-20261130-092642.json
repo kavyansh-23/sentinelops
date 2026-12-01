@@ -1,0 +1,15 @@
+{
+    "scenario":  "kill-task",
+    "mode":  "agent",
+    "injected_at_utc":  "2026-11-30T09:26:42.0867551+00:00",
+    "alarm_name":  "sentinelops-dev-no-healthy-hosts",
+    "auto_approved":  false,
+    "seconds_from_injection":  {
+                                   "first_error":  27.1,
+                                   "alarm_fired":  null,
+                                   "agent_report":  null,
+                                   "approval_requested":  null,
+                                   "action_executed":  null,
+                                   "recovered":  41.7
+                               }
+}

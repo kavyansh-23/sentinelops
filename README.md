@@ -138,6 +138,28 @@ The agent found the 30 matching ERROR log lines and named the forced errors as t
 This report was produced before the guardrail existed. The guardrail checks that a failure exists, not that a deployment caused it, so a proposal like this would still reach a human. That is a known limitation. The planned improvement is to require the first error to appear after the latest deployment before a rollback can be proposed.
 
 The takeaway: let the model investigate, but keep its actions behind deterministic checks and a human decision.
+## Chaos experiments and measured recovery
+
+Faults were injected with `chaos/run.ps1` against the deployed service while a traffic loop sent requests. Times are seconds after injection. Raw results are in `chaos/results/`.
+
+| Scenario | First user error | Alarm fired | Approval requested | Recovered | User-visible impact |
+|---|---|---|---|---|---|
+| Task kill | 27.1 s | did not fire | n/a | 41.7 s | about 15 s |
+| Bad deployment (agent, auto-approved) | 45.6 s | 344.6 s | 343.6 s | 360.3 s | about 5 min 15 s |
+
+What the runs showed:
+- ECS and the ALB replaced a killed task in about 15 seconds, faster than the alarm's two-minute evaluation window, so the alarm never fired.
+- For a bad deployment, about 5 minutes passed between the first user-facing error and the alarm. After the alarm, the agent investigated, requested approval, and the service recovered about 16 seconds later. Detection latency, not response time, was the largest part of the outage.
+- The agent's own investigation takes about 4 seconds of Lambda time.
+
+Limits of these measurements:
+- Each scenario was run once, so these are single measurements and not averages.
+- Timings are polled every few seconds, so alarm, approval and report times within about 8 seconds of each other cannot be ordered.
+- The approval was automated, so the numbers exclude human decision time.
+- No manual-response baseline was measured, so the experiments make no claim about whether the agent is faster than a human.
+- The script did not record the rollback's audit row; recovery is attributed to the rollback because the faulty revision returned errors on every request.
+
+The main improvement identified is faster detection, for example fewer evaluation periods on the 5xx-rate alarm, at the cost of more false alarms.
 ## Service level objectives
 
 | SLI | Definition | SLO (30 days) | Error budget |

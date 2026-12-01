@@ -72,7 +72,6 @@ Five CloudWatch alarms watch for the things that matter: 5xx rate above 5% for t
   </tr>
 </table>
 
-<img src="docs/assets/divider.svg" alt="" width="100%">
 
 ## The agent
 

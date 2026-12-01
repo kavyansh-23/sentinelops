@@ -68,9 +68,6 @@ Five CloudWatch alarms watch for the things that matter: 5xx rate above 5% for t
 <table>
   <tr>
     <td width="50%"><img src="docs/screenshots/05-alarm-in-alarm.png" alt="The 5xx-rate alarm firing"><br><sub>The 5xx-rate alarm firing</sub></td>
-    <td width="50%"><img src="docs/screenshots/06-alarm-email.png" alt="The alert email"><br><sub>The alert email</sub></td>
-  </tr>
-</table>
 
 
 ## The agent

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 44" width="1200" height="44" role="presentation">
+<path d="M0 22 h520 l6 -8 l6 8 h8 l6 6 l8 -30 l10 52 l6 -18 h8 l8 -12 l8 12 H1200" pathLength="1000" fill="none" stroke="#38bdf8" stroke-opacity="0.25" stroke-width="2" stroke-linejoin="round"/>
+<path d="M0 22 h520 l6 -8 l6 8 h8 l6 6 l8 -30 l10 52 l6 -18 h8 l8 -12 l8 12 H1200" pathLength="1000" fill="none" stroke="#67e8f9" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="90 910">
+  <animate attributeName="stroke-dashoffset" from="0" to="-1000" dur="4s" repeatCount="indefinite"/>
+</path>
+</svg>

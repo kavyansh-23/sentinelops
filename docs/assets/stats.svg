@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 140" width="1200" height="140" role="img" aria-labelledby="t">
+<title id="t">72 resources in one apply, 5 Terraform modules, 5 alarms against 2 SLOs, about 4 seconds to investigate an alarm, about 15 seconds to replace a killed task</title>
+<g opacity="0">
+  <animate attributeName="opacity" from="0" to="1" begin="0.10s" dur="0.6s" fill="freeze"/>
+  <animateTransform attributeName="transform" type="translate" from="0 14" to="0 0" begin="0.10s" dur="0.6s" fill="freeze"/>
+  <rect x="0" y="10" width="220" height="120" rx="14" fill="#0e1730" stroke="#24324f"/>
+  <rect x="18" y="28" width="34" height="4" rx="2" fill="#38bdf8"/>
+  <text x="18" y="84" font-family="'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="46" font-weight="700" fill="#38bdf8">72</text>
+  <text x="18" y="112" font-family="'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#94a3b8">resources, one apply</text>
+</g><g opacity="0">
+  <animate attributeName="opacity" from="0" to="1" begin="0.32s" dur="0.6s" fill="freeze"/>
+  <animateTransform attributeName="transform" type="translate" from="0 14" to="0 0" begin="0.32s" dur="0.6s" fill="freeze"/>
+  <rect x="245" y="10" width="220" height="120" rx="14" fill="#0e1730" stroke="#24324f"/>
+  <rect x="263" y="28" width="34" height="4" rx="2" fill="#34d399"/>
+  <text x="263" y="84" font-family="'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="46" font-weight="700" fill="#34d399">5</text>
+  <text x="263" y="112" font-family="'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#94a3b8">Terraform modules</text>
+</g><g opacity="0">
+  <animate attributeName="opacity" from="0" to="1" begin="0.54s" dur="0.6s" fill="freeze"/>
+  <animateTransform attributeName="transform" type="translate" from="0 14" to="0 0" begin="0.54s" dur="0.6s" fill="freeze"/>
+  <rect x="490" y="10" width="220" height="120" rx="14" fill="#0e1730" stroke="#24324f"/>
+  <rect x="508" y="28" width="34" height="4" rx="2" fill="#fbbf24"/>
+  <text x="508" y="84" font-family="'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="46" font-weight="700" fill="#fbbf24">5</text>
+  <text x="508" y="112" font-family="'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#94a3b8">alarms against 2 SLOs</text>
+</g><g opacity="0">
+  <animate attributeName="opacity" from="0" to="1" begin="0.76s" dur="0.6s" fill="freeze"/>
+  <animateTransform attributeName="transform" type="translate" from="0 14" to="0 0" begin="0.76s" dur="0.6s" fill="freeze"/>
+  <rect x="735" y="10" width="220" height="120" rx="14" fill="#0e1730" stroke="#24324f"/>
+  <rect x="753" y="28" width="34" height="4" rx="2" fill="#a78bfa"/>
+  <text x="753" y="84" font-family="'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="46" font-weight="700" fill="#a78bfa">~4 s</text>
+  <text x="753" y="112" font-family="'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#94a3b8">to investigate an alarm</text>
+</g><g opacity="0">
+  <animate attributeName="opacity" from="0" to="1" begin="0.98s" dur="0.6s" fill="freeze"/>
+  <animateTransform attributeName="transform" type="translate" from="0 14" to="0 0" begin="0.98s" dur="0.6s" fill="freeze"/>
+  <rect x="980" y="10" width="220" height="120" rx="14" fill="#0e1730" stroke="#24324f"/>
+  <rect x="998" y="28" width="34" height="4" rx="2" fill="#f87171"/>
+  <text x="998" y="84" font-family="'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="46" font-weight="700" fill="#f87171">~15 s</text>
+  <text x="998" y="112" font-family="'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#94a3b8">to replace a killed task</text>
+</g>
+</svg>

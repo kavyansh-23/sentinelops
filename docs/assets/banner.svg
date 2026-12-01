@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" width="1200" height="300" role="img" aria-labelledby="t d">
+<title id="t">SentinelOps</title>
+<desc id="d">Self-healing AWS platform with an AI on-call agent</desc>
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b1020"/><stop offset="1" stop-color="#15223f"/></linearGradient>
+  <radialGradient id="glow"><stop offset="0" stop-color="#22d3ee" stop-opacity="0.30"/><stop offset="1" stop-color="#22d3ee" stop-opacity="0"/></radialGradient>
+  <radialGradient id="glow2"><stop offset="0" stop-color="#a78bfa" stop-opacity="0.28"/><stop offset="1" stop-color="#a78bfa" stop-opacity="0"/></radialGradient>
+  <linearGradient id="ttl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e0f2fe"/><stop offset="0.6" stop-color="#7dd3fc"/><stop offset="1" stop-color="#c4b5fd"/></linearGradient>
+  <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#ffffff" opacity="0.07"/></pattern>
+  <clipPath id="card"><rect width="1200" height="300" rx="18"/></clipPath>
+  <clipPath id="typeclip"><rect x="60" y="150" height="40" width="0"><animate attributeName="width" values="0;740;740;0" keyTimes="0;0.4;0.92;1" dur="9s" repeatCount="indefinite"/></rect></clipPath>
+</defs>
+<g clip-path="url(#card)">
+  <rect width="1200" height="300" fill="url(#bg)"/>
+  <rect width="1200" height="300" fill="url(#grid)"/>
+  <circle r="230" fill="url(#glow)"><animateMotion path="M180 70 C 480 10, 820 230, 1020 110 C 820 230, 480 10, 180 70" dur="16s" repeatCount="indefinite"/></circle>
+  <circle r="200" fill="url(#glow2)"><animateMotion path="M1040 240 C 800 300, 500 100, 300 250 C 500 100, 800 300, 1040 240" dur="19s" repeatCount="indefinite"/></circle>
+  <path d="M640 104 h60 l6 -8 l6 8 h8 l6 6 l8 -62 l10 88 l6 -32 h8 l8 -12 l8 12 h60 l6 -8 l6 8 h8 l6 6 l8 -62 l10 88 l6 -32 h8 l8 -12 l8 12 h60 l6 -8 l6 8 h8 l6 6 l8 -62 l10 88 l6 -32 h8 l8 -12 l8 12 h118" pathLength="1000" fill="none" stroke="#22d3ee" stroke-opacity="0.18" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M640 104 h60 l6 -8 l6 8 h8 l6 6 l8 -62 l10 88 l6 -32 h8 l8 -12 l8 12 h60 l6 -8 l6 8 h8 l6 6 l8 -62 l10 88 l6 -32 h8 l8 -12 l8 12 h60 l6 -8 l6 8 h8 l6 6 l8 -62 l10 88 l6 -32 h8 l8 -12 l8 12 h118" pathLength="1000" fill="none" stroke="#67e8f9" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="130 870">
+    <animate attributeName="stroke-dashoffset" from="0" to="-1000" dur="3.2s" repeatCount="indefinite"/>
+  </path>
+  <text x="60" y="116" font-family="'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="68" font-weight="700" fill="url(#ttl)" letter-spacing="-1">SentinelOps</text>
+  <text x="60" y="178" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace" font-size="24" fill="#cbd5e1" clip-path="url(#typeclip)">Self-healing AWS platform with an AI on-call agent</text>
+  <rect y="154" width="3" height="28" fill="#67e8f9" x="60">
+    <animate attributeName="x" values="60;800;800;60" keyTimes="0;0.4;0.92;1" dur="9s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="1;0;1" dur="0.9s" repeatCount="indefinite"/>
+  </rect>
+  <g opacity="0"><animate attributeName="opacity" from="0" to="1" begin="0.30s" dur="0.5s" fill="freeze"/><rect x="60" y="228" width="109" height="32" rx="16" fill="#0f1b33" stroke="#2b3b5e"/><text x="114.5" y="249" text-anchor="middle" font-family="'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#c7d2fe">Terraform</text></g><g opacity="0"><animate attributeName="opacity" from="0" to="1" begin="0.48s" dur="0.5s" fill="freeze"/><rect x="181" y="228" width="126" height="32" rx="16" fill="#0f1b33" stroke="#2b3b5e"/><text x="244.0" y="249" text-anchor="middle" font-family="'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#c7d2fe">ECS Fargate</text></g><g opacity="0"><animate attributeName="opacity" from="0" to="1" begin="0.66s" dur="0.5s" fill="freeze"/><rect x="319" y="228" width="152" height="32" rx="16" fill="#0f1b33" stroke="#2b3b5e"/><text x="395.0" y="249" text-anchor="middle" font-family="'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#c7d2fe">GitHub Actions</text></g><g opacity="0"><animate attributeName="opacity" from="0" to="1" begin="0.84s" dur="0.5s" fill="freeze"/><rect x="483" y="228" width="118" height="32" rx="16" fill="#0f1b33" stroke="#2b3b5e"/><text x="542.0" y="249" text-anchor="middle" font-family="'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#c7d2fe">CloudWatch</text></g><g opacity="0"><animate attributeName="opacity" from="0" to="1" begin="1.02s" dur="0.5s" fill="freeze"/><rect x="613" y="228" width="83" height="32" rx="16" fill="#0f1b33" stroke="#2b3b5e"/><text x="654.5" y="249" text-anchor="middle" font-family="'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#c7d2fe">Lambda</text></g><g opacity="0"><animate attributeName="opacity" from="0" to="1" begin="1.20s" dur="0.5s" fill="freeze"/><rect x="708" y="228" width="152" height="32" rx="16" fill="#0f1b33" stroke="#2b3b5e"/><text x="784.0" y="249" text-anchor="middle" font-family="'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#c7d2fe">Step Functions</text></g><g opacity="0"><animate attributeName="opacity" from="0" to="1" begin="1.38s" dur="0.5s" fill="freeze"/><rect x="872" y="228" width="83" height="32" rx="16" fill="#0f1b33" stroke="#2b3b5e"/><text x="913.5" y="249" text-anchor="middle" font-family="'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#c7d2fe">Gemini</text></g>
+</g>
+<rect x="0.5" y="0.5" width="1199" height="299" rx="18" fill="none" stroke="#2b3b5e"/>
+</svg>

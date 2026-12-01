@@ -4,17 +4,6 @@ A containerised service on AWS, built entirely as code, with CI/CD, observabilit
 
 **Stack:** Terraform, Amazon ECS Fargate, Application Load Balancer, ECR, CloudWatch, SNS, GitHub Actions, Docker, Checkov, Trivy.
 
-## Project status
-
-| Phase | Scope | Status |
-|---|---|---|
-| 1 | Terraform remote state (S3), 3-tier multi-AZ VPC module | Done |
-| 2 | Flask app, ECR, ALB and ECS Fargate modules | Done |
-| 3 | CI/CD: IaC checks, image scan, approval-gated deploy with smoke test | Done |
-| 4 | Alarms, dashboard, SNS alerts, SLOs | Done |
-| 5 | AI SRE agent (tool-calling loop, audit log, guarded actions) | In progress |
-| 6 | Chaos scripts and MTTR measurements | Planned |
-
 ## Architecture
 
 ```mermaid
